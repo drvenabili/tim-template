@@ -1,0 +1,39 @@
+% =====================================================================
+%  couverture/logo-fti.tex
+%  Reconstruction LaTeX du logo de la Faculté de traduction et
+%  d'interprétation (FTI), utilisée en SECOURS lorsque le fichier image
+%  ressources/logo-fti.png est absent.
+%
+%  Disposition (charte graphique UNIGE, logos facultaires) :
+%    - logo UNIGE (sceau gris + « Université de Genève » en noir) ;
+%    - filet fin sous le logotype ;
+%    - nom de la faculté en capitales, couleur de la FTI (Pantone 152C).
+%
+%  Usage : \ftilogo{<hauteur du logo UNIGE>}, p. ex. \ftilogo{2.2cm}.
+%  Pour un rendu strictement conforme, utilisez le fichier officiel fourni
+%  par le Service de communication de l'UNIGE (ressources/logo-fti.png).
+% =====================================================================
+
+% Largeur du logo UNIGE à la hauteur demandée (proportions du SVG : 250×72).
+\makeatletter
+\newlength{\ftilogo@w}
+
+\newcommand{\ftilogo}[1]{%
+  \begingroup
+    \setlength{\ftilogo@w}{\dimexpr #1 * 250 / 72\relax}%
+    \begin{tabular}{@{}l@{}}
+      \includegraphics[height=#1]{ressources/logo-unige-gris.pdf}\\[0.25em]
+      % Le filet et le texte commencent au niveau du mot « UNIVERSITÉ »
+      % (environ 29 % de la largeur du logo, à droite du sceau).
+      \hspace*{0.29\ftilogo@w}%
+      {\color{black}\rule{0.71\ftilogo@w}{0.5pt}}\\[0.3em]
+      \hspace*{0.29\ftilogo@w}%
+      \parbox[t]{0.71\ftilogo@w}{%
+        \raggedright\sffamily\bfseries\color{ftiOrange}%
+        \fontsize{0.155\dimexpr #1\relax}{0.19\dimexpr #1\relax}\selectfont
+        FACULTÉ DE TRADUCTION\\ET D'INTERPRÉTATION%
+      }%
+    \end{tabular}%
+  \endgroup
+}
+\makeatother

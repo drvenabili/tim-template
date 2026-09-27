@@ -73,6 +73,7 @@ jobs:
           mkdir -p "$STAGE/ressources"
           cp -f ressources/logo-unige.pdf "$STAGE/ressources/" || true
           cp -f ressources/logo-unige.svg "$STAGE/ressources/" || true
+          cp -f ressources/logo-unige-gris.pdf "$STAGE/ressources/" || true
           zip -r "These-UNIGE-FTI.zip" "$STAGE"
           ls -la "These-UNIGE-FTI.zip"
 

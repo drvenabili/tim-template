@@ -79,6 +79,21 @@ Les informations de la page de titre se trouvent en haut de
 ligne). Ces champs alimentent aussi les métadonnées du PDF.
 
 % ---------------------------------------------------------------------
+\section{Logo de la page de titre}
+
+Le logo se choisit avec \code{\ThesisLogo}, également en haut de
+\code{these.tex} :
+
+\begin{latexcode}
+\newcommand{\ThesisLogo}{fti}     % logo de la Faculté (défaut)
+% \newcommand{\ThesisLogo}{unige} % logo de l'Université de Genève
+\end{latexcode}
+
+\noindent Avec \code{fti}, le modèle utilise l'image
+\code{ressources/logo-fti.png} ; si elle est absente, il affiche une
+reconstruction du logo en LaTeX (\code{couverture/logo-fti.tex}).
+
+% ---------------------------------------------------------------------
 \section{Couleur d'accent}
 
 La couleur d'accent (titres, filets, liens) est définie dans

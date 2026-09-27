@@ -21,12 +21,32 @@
 \centering
 
 % --- Logo institutionnel ---------------------------------------------
-\includegraphics[height=2.2cm]{ressources/logo-unige.pdf}
+%  Choisi par \ThesisLogo (dans these.tex) : « unige » ou « fti ».
+%  Pour « fti » : fichier ressources/logo-fti.png s'il existe, sinon
+%  reconstruction LaTeX (couverture/logo-fti.tex).
+\input{couverture/logo-fti}
+\def\ThesisLogoFTI{fti}
+\ifx\ThesisLogo\ThesisLogoFTI
+  \IfFileExists{ressources/logo-fti.png}{%
+    \includegraphics[height=3.2cm]{ressources/logo-fti.png}%
+  }{%
+    \PackageWarning{page-titre}{%
+      ressources/logo-fti.png introuvable : logo FTI reconstruit en LaTeX}%
+    \ftilogo{1.9cm}%
+  }%
+\else
+  \includegraphics[height=2.2cm]{ressources/logo-unige.pdf}%
+\fi
+\par
 
 \vspace{1.2cm}
 
 % --- Rattachement ----------------------------------------------------
-{\large Faculté de traduction et d'interprétation\par}
+%  Avec le logo FTI, le nom de la faculté figure déjà dans le logo : on
+%  n'affiche alors que le département.
+\ifx\ThesisLogo\ThesisLogoFTI\else
+  {\large Faculté de traduction et d'interprétation\par}
+\fi
 {\normalsize Département de traitement informatique multilingue (TIM)\par}
 
 \vspace{2.2cm}

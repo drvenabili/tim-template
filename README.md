@@ -158,6 +158,8 @@ config/
   biblio.tex              biblatex + biber (APA 7, repli auteur-date)
 couverture/
   page-titre.tex          Page de titre au style FTI
+  logo-fti.tex            Reconstruction LaTeX du logo FTI (secours)
+  declaration.tex         Déclaration d'originalité du travail
 corps/
   00-remerciements.tex
   00-resume.tex           Résumé (fr) + abstract (en)
@@ -171,6 +173,8 @@ biblio/
 ressources/
   logo-unige.pdf          Logo institutionnel (vectoriel)
   logo-unige.svg          Source SVG du logo
+  logo-unige-gris.pdf     Logo UNIGE gris/noir (base du logo FTI de secours)
+  logo-fti.png            Logo de la FTI (capture provisoire)
   polices/                Polices statiques locales (non versionnées)
 scripts/
   get-fonts.sh            Récupère des polices statiques (voir ci-dessus)
@@ -253,7 +257,21 @@ D'après la charte graphique du Service de communication
 
 ## Logo
 
-`ressources/logo-unige.pdf` (converti depuis le SVG de Wikimedia Commons,
-« File:Uni GE logo.svg »). Pour une conformité stricte à la charte,
-remplacez-le par la version officielle fournie par le Service de
-communication de l'UNIGE.
+Le logo de la page de titre se choisit dans `these.tex` :
+
+```latex
+\newcommand{\ThesisLogo}{fti}    % logo de la FTI (défaut)
+% \newcommand{\ThesisLogo}{unige} % logo de l'Université de Genève
+```
+
+- **`fti`** : `ressources/logo-fti.png` (capture haute résolution,
+  provisoire). Si ce fichier est absent, le modèle affiche une
+  reconstruction LaTeX du logo (`couverture/logo-fti.tex`, basée sur
+  `ressources/logo-unige-gris.pdf`) et le signale dans le journal de
+  compilation. Avec ce logo, la ligne « Faculté de traduction et
+  d'interprétation » sous le logo est omise (elle figure déjà dedans).
+- **`unige`** : `ressources/logo-unige.pdf` (converti depuis le SVG de
+  Wikimedia Commons, « File:Uni GE logo.svg »).
+
+Pour une conformité stricte à la charte, remplacez ces fichiers par les
+versions officielles fournies par le Service de communication de l'UNIGE.
