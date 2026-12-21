@@ -9,6 +9,11 @@
 %    - mention de thèse (grade, discipline)
 %    - auteur, direction, jury
 %    - lieu et date
+%    - THÈSE uniquement : date de soutenance et numéro de thèse
+%      (\ThesisDefenseDate, \ThesisNumber, définis dans these.tex)
+%
+%  Les textes fixes suivent les options de la classe fti-tim :
+%  these/memoire et french/english (\IfThese, \FTIlang).
 %
 %  Le logo officiel (ressources/logo-unige.pdf) provient de Wikimedia
 %  Commons (« File:Uni GE logo.svg »). Pour un rendu conforme à la
@@ -17,6 +22,9 @@
 % =====================================================================
 
 \begin{titlepage}
+%  Les espacements verticaux ci-dessous sont compressibles (« minus ») :
+%  la page reste sur une seule page même avec un jury nombreux et, pour
+%  une thèse, le bloc soutenance / numéro.
 \sffamily
 \centering
 
@@ -39,47 +47,59 @@
 \fi
 \par
 
-\vspace{1.2cm}
+\vspace{1cm minus 0.7cm}
 
 % --- Rattachement ----------------------------------------------------
 %  Avec le logo FTI, le nom de la faculté figure déjà dans le logo : on
 %  n'affiche alors que le département.
 \ifx\ThesisLogo\ThesisLogoFTI\else
-  {\large Faculté de traduction et d'interprétation\par}
+  {\large \FTIfaculty\par}
 \fi
-{\normalsize Département de traitement informatique multilingue (TIM)\par}
+{\normalsize \FTIdepartment\par}
 
-\vspace{2.2cm}
+\vspace{1cm minus 0.7cm}
 
 \ftirule[0.6\linewidth]
 
-\vspace{1.4cm}
+\vspace{1cm minus 0.7cm}
 
 % --- Titre de la thèse -----------------------------------------------
 {\LARGE\bfseries\color{accent}
   \ThesisTitle\par}
-\vspace{0.6cm}
-{\large\itshape \ThesisSubtitle\par}
+\vspace{0.6cm minus 0.42cm}
+% Sous-titre facultatif : laissez \ThesisSubtitle vide pour le masquer.
+\ifdefempty{\ThesisSubtitle}{}{%
+  {\large\itshape \ThesisSubtitle\par}%
+}
 
-\vspace{1.4cm}
+\vspace{1cm minus 0.7cm}
 
 \ftirule[0.6\linewidth]
 
 \vfill
 
-% --- Mention de thèse ------------------------------------------------
+% --- Mention (thèse / mémoire) --------------------------------------
 {\normalsize
-  Thèse présentée à la Faculté de traduction et d'interprétation\\
-  pour l'obtention du grade de \ThesisDegree\par}
+  \IfThese{%
+    \FTIlang{Thèse présentée à la Faculté de traduction et d'interprétation\\
+             pour l'obtention du grade de \ThesisDegree}%
+            {A thesis submitted to the Faculty of Translation and Interpreting\\
+             for the degree of \ThesisDegree}%
+  }{%
+    \FTIlang{Mémoire présenté à la Faculté de traduction et d'interprétation\\
+             pour l'obtention du \ThesisDegree}%
+            {A Master's thesis submitted to the Faculty of Translation and Interpreting\\
+             for the degree of \ThesisDegree}%
+  }\par}
 
-\vspace{1.4cm}
+\vspace{1cm minus 0.7cm}
 
 % --- Auteur ----------------------------------------------------------
-{\large par\par}
-\vspace{0.3cm}
+{\large \FTIlang{par}{by}\par}
+\vspace{0.3cm minus 0.21cm}
 {\Large\bfseries \ThesisAuthor\par}
 
-\vspace{1.4cm}
+\vspace{1cm minus 0.7cm}
 
 % --- Direction et jury ----------------------------------------------
 %  Bloc centré comme un tout, aligné à gauche à l'intérieur, intitulés en
@@ -88,22 +108,44 @@
 %  shim \UseMathForPositioningText de config/preambule.tex (compat. bidi).
 {\normalsize
   \begin{tabular}{@{}r@{\hspace{1.5em}}l@{}}
-    \bfseries Direction & \ThesisSupervisor \\[0.5em]
+    \bfseries \FTIlang{Direction}{Supervision} & \ThesisSupervisor \\[0.5em]
     \bfseries Jury      & \begin{tabular}[t]{@{}l@{}}\ThesisJury\end{tabular} \\
   \end{tabular}\par}
 
+% --- Soutenance et numéro de thèse (THÈSE uniquement) ---------------
+%  À remplir après la soutenance dans these.tex : \ThesisDefenseDate et
+%  \ThesisNumber (numéro d'imprimatur communiqué par la Faculté).
+\IfThese{%
+  \par\vspace{1cm minus 0.7cm}%
+  {\normalsize
+    \FTIlang{Défendue à Genève le \ThesisDefenseDate}%
+            {Defended in Geneva on \ThesisDefenseDate}\par
+    \vspace{0.4cm minus 0.28cm}%
+    \FTIlang{Thèse n°\,\ThesisNumber}{Thesis No.~\ThesisNumber}\par}%
+}{}
+
 \vfill
+\vspace{0.8cm minus 0.4cm} % écart minimal, même si la page est pleine
 
 % --- Lieu et date ----------------------------------------------------
 {\normalsize \ThesisPlace, \ThesisDate\par}
 
 \end{titlepage}
 
-% Page de dos de titre (mentions légales, thèse n°, etc.) — optionnelle.
+% Page de dos de titre (mentions légales) — optionnelle.
 \thispagestyle{empty}
 \null\vfill
 {\footnotesize\sffamily\noindent
-Thèse de doctorat de l'Université de Genève, Faculté de traduction et
-d'interprétation.\\
+\IfThese{%
+  \FTIlang{Thèse de doctorat de l'Université de Genève, Faculté de
+           traduction et d'interprétation.}%
+          {Doctoral thesis, University of Geneva, Faculty of Translation
+           and Interpreting.}%
+}{%
+  \FTIlang{Mémoire de maîtrise de l'Université de Genève, Faculté de
+           traduction et d'interprétation.}%
+          {Master's thesis, University of Geneva, Faculty of Translation
+           and Interpreting.}%
+}\\
 \ThesisPlace, \ThesisDate.\par}
 \clearpage

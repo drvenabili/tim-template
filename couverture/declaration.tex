@@ -5,15 +5,56 @@
 %  Ce texte reprend la déclaration standard exigée par la FTI (UNIGE).
 %  Adaptez notamment le dernier paragraphe (recours à l'IA). Le nom reprend
 %  \ThesisAuthor (défini dans these.tex) ; la date est celle de la
-%  compilation (\today), au jour près, formatée en français par polyglossia.
+%  compilation (\today), au jour près, formatée dans la langue principale
+%  par polyglossia.
+%
+%  Le texte suit les options de la classe fti-tim :
+%    - these / memoire : « la présente thèse » / « le présent mémoire » ;
+%    - french / english : version française (officielle) ou anglaise
+%      (traduction de courtoisie — à faire valider par la Faculté).
 % =====================================================================
 \thispagestyle{empty}
 
 {\sffamily\bfseries\large\color{accent}
-  Déclaration attestant le caractère original du travail effectué\par}
+  \FTIlang{Déclaration attestant le caractère original du travail effectué}%
+          {Declaration of originality}\par}
 
 \vspace{1.2cm}
 
+\IfEnglish{%
+% ---------------------------------------------------------------- EN --
+\noindent
+I declare that I have read the information and prevention documents on
+plagiarism issued by the University of Geneva and by the Faculty of
+Translation and Interpreting (in particular the \emph{Directive on student
+plagiarism}, the \emph{Study regulations of the Faculty of Translation and
+Interpreting}, and the \emph{Guidelines for students preparing an MA thesis
+in translation}).
+
+\medskip
+\noindent
+I certify that this \IfThese{thesis}{Master's thesis} is the result of my
+own personal and independent work. All sources of information used,
+including those from the Internet, are duly cited in a complete and
+accurate manner.
+
+\medskip
+\noindent
+I am aware that omitting a source or citing it incorrectly constitutes
+plagiarism, which is considered a serious offence within the University
+and is liable to sanctions.
+
+\medskip
+\noindent
+I state that I have used artificial intelligence tools only for
+proofreading and paraphrasing certain passages, without any assistance in
+the development of ideas.
+
+\medskip
+\noindent
+Consequently, I declare on my honour that this work is original.
+}{%
+% ---------------------------------------------------------------- FR --
 \noindent
 J'atteste avoir pris connaissance des documents d'information et de
 prévention relatifs au plagiat émis par l'Université de Genève et par la
@@ -24,10 +65,10 @@ Faculté de traduction et d'interprétation}, ainsi que l'\emph{Aide-mémoire
 
 \medskip
 \noindent
-Je certifie que la présente thèse est le résultat d'un travail personnel,
-réalisé de manière autonome. Toutes les sources d'information utilisées, y
-compris celles provenant d'Internet, sont dûment citées de manière
-complète et précise.
+Je certifie que \IfThese{la présente thèse}{le présent mémoire} est le
+résultat d'un travail personnel, réalisé de manière autonome. Toutes les
+sources d'information utilisées, y compris celles provenant d'Internet,
+sont dûment citées de manière complète et précise.
 
 \medskip
 \noindent
@@ -44,14 +85,15 @@ aucune assistance dans l'élaboration des idées.
 \medskip
 \noindent
 En conséquence, je déclare sur l'honneur que ce travail est original.
+}
 
 \vspace{1.6cm}
 
 \noindent
 \begin{tabular}{@{}l@{}}
   \ThesisAuthor \\[0.6em]
-  \textit{Signature électronique} \\[0.6em]
-  Date : \today \\
+  \textit{\FTIlang{Signature électronique}{Electronic signature}} \\[0.6em]
+  \FTIlang{Date :}{Date:} \today \\
 \end{tabular}
 
 \clearpage

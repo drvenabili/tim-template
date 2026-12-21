@@ -19,10 +19,17 @@
 \definecolor{unigeGris}{HTML}{A3A3A3}  % gris du sceau (45 % noir)
 \definecolor{ftiOrange}{HTML}{FF5C00}  % couleur de la faculté FTI (Pantone 152C)
 
-%  Couleur d'accent employée dans tout le document. Par défaut : la
-%  couleur de la FTI (orange). Passez à \unigeRouge pour un rendu
-%  « institutionnel » plus neutre.
-\colorlet{accent}{ftiOrange}
+%  Couleur d'accent employée dans tout le document (titres, filets,
+%  en-têtes, pagination, encadrés de code).
+%    - option de classe « colour » (défaut) : couleur de la FTI (orange) ;
+%      remplacez ftiOrange par unigeRouge pour un rendu institutionnel ;
+%    - option de classe « sober » : noir (impression N&B, rendu sobre).
+%  Le logo de la page de titre n'est pas affecté.
+\IfSober{%
+  \colorlet{accent}{black}%
+}{%
+  \colorlet{accent}{ftiOrange}%
+}
 
 % ---------------------------------------------------------------------
 %  En-têtes et pieds de page (scrlayer-scrpage, KOMA)
@@ -98,7 +105,11 @@
 \providecommand*{\scr@tso@lstlisting@numentrytext}{}
 \makeatother
 \definecolor{codebg}{HTML}{F7F7F7}
-\definecolor{codecmd}{HTML}{CF0063}   % commandes en rouge institutionnel
+\IfSober{%
+  \colorlet{codecmd}{black}%           % mode sobre : commandes en noir (gras)
+}{%
+  \definecolor{codecmd}{HTML}{CF0063}% % commandes en rouge institutionnel
+}
 \definecolor{codecomment}{HTML}{6E7781}
 \lstdefinestyle{fti-latex}{
   language        = [LaTeX]TeX,

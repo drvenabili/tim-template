@@ -39,14 +39,12 @@ latexmk these
 \section{Structure des fichiers}
 
 Le document maître est \code{these.tex}. Il ne contient presque pas de
-texte : il charge la configuration puis inclut les chapitres.
+texte : il déclare la classe \code{fti-tim} (qui charge elle-même la
+configuration du dossier \code{config/}), renseigne les métadonnées puis
+inclut les chapitres.
 
 \begin{latexcode}
-\input{config/preambule}   % classe, géométrie, paquets
-\input{config/polices}     % fontspec (latin, CJK, arabe, éthiopien)
-\input{config/langues}     % polyglossia (français + langues secondaires)
-\input{config/biblio}      % biblatex + biber (APA 7)
-\input{config/style-fti}   % couleurs de la charte, en-têtes, titres
+\documentclass{fti-tim}   % options : voir section suivante
 
 \input{corps/01-introduction}
 \input{corps/02-exemples-multilingues}
@@ -55,6 +53,37 @@ texte : il charge la configuration puis inclut les chapitres.
 
 Pour ajouter un chapitre, créez un fichier dans \code{corps/} et
 ajoutez la ligne \code{\input{corps/mon-chapitre}} au bon endroit.
+
+% ---------------------------------------------------------------------
+\section{Options de la classe}
+\label{sec:options}
+
+Trois options, à placer entre crochets dans \code{\documentclass},
+règlent le type de document, la langue et les couleurs (valeur par
+défaut en premier) :
+
+\begin{latexcode}
+\documentclass{fti-tim}                          % thèse, français, couleur
+\documentclass[memoire]{fti-tim}                 % mémoire de maîtrise
+\documentclass[english]{fti-tim}                 % document en anglais
+\documentclass[memoire, english, sober]{fti-tim} % tout combiner
+\end{latexcode}
+
+\begin{description}
+  \item[\code{these} | \code{memoire}] mentions de la page de titre, de la
+    page de dos et de la déclaration ; grade par défaut ; bloc
+    « soutenance + numéro » (thèse uniquement).
+  \item[\code{french} | \code{english}] langue principale, textes fixes
+    (page de titre, déclaration, titre de la bibliographie) et langue de
+    la bibliographie.
+  \item[\code{colour} | \code{sober}] couleurs de la FTI, ou version sobre
+    en noir (titres, filets, en-têtes, pagination, code). Le logo n'est pas
+    modifié.
+\end{description}
+
+\noindent Dans vos chapitres, \code{\IfThese{...}{...}},
+\code{\IfEnglish{...}{...}} et \code{\FTIlang{fr}{en}} permettent
+d'adapter un texte selon ces options.
 
 % ---------------------------------------------------------------------
 \section{Renseigner les métadonnées}
@@ -66,7 +95,6 @@ Les informations de la page de titre se trouvent en haut de
 \newcommand{\ThesisTitle}{Titre de la thèse}
 \newcommand{\ThesisSubtitle}{Sous-titre éventuel}
 \newcommand{\ThesisAuthor}{Prénom \textsc{Nom}}
-\newcommand{\ThesisDegree}{docteur·e en traitement informatique multilingue}
 \newcommand{\ThesisSupervisor}{Prof. Prénom \textsc{Nom}}
 \newcommand{\ThesisJury}{Prof. A. \textsc{Un}, Université de Genève\\%
                          Prof. B. \textsc{Deux}, University of Stuttgart
@@ -76,7 +104,21 @@ Les informations de la page de titre se trouvent en haut de
 \end{latexcode}
 
 \noindent Les membres du jury sont séparés par \code{\\} (chacun sur sa
-ligne). Ces champs alimentent aussi les métadonnées du PDF.
+ligne). Ces champs alimentent aussi les métadonnées du PDF. Le grade
+(\code{\ThesisDegree}) est facultatif : la classe en propose un selon
+l'option \code{these} ou \code{memoire}.
+
+Pour une \textbf{thèse}, deux champs supplémentaires sont \textbf{à remplir
+après la soutenance} ; ils valent \enquote{XX} d'ici là et sont ignorés
+pour un mémoire :
+
+\begin{latexcode}
+\newcommand{\ThesisDefenseDate}{23 janvier 2026}
+\newcommand{\ThesisNumber}{62}   % numéro communiqué par la Faculté
+\end{latexcode}
+
+\noindent La page de titre affiche alors \enquote{Défendue à Genève le
+23 janvier 2026} puis \enquote{Thèse n°\,62}.
 
 % ---------------------------------------------------------------------
 \section{Logo de la page de titre}
@@ -97,8 +139,9 @@ reconstruction du logo en LaTeX (\code{couverture/logo-fti.tex}).
 \section{Couleur d'accent}
 
 La couleur d'accent (titres, filets, liens) est définie dans
-\code{config/style-fti.tex}. Par défaut, c'est l'orange de la FTI ; pour
-un rendu institutionnel plus neutre, basculez sur le rouge UNIGE :
+\code{config/style-fti.tex}. Avec l'option \code{colour} (défaut), c'est
+l'orange de la FTI ; avec \code{sober}, c'est le noir. Pour un rendu
+institutionnel, remplacez l'orange par le rouge UNIGE :
 
 \begin{latexcode}
 \colorlet{accent}{ftiOrange}   % défaut : couleur de la FTI (Pantone 152C)
