@@ -223,7 +223,7 @@ ressources/
   logo-unige.pdf          Logo institutionnel (vectoriel)
   logo-unige.svg          Source SVG du logo
   logo-unige-gris.pdf     Logo UNIGE gris/noir (base du logo FTI de secours)
-  logo-fti.png            Logo de la FTI (capture provisoire)
+  logo-fti.png            Logo de la FTI (français, quelle que soit la langue)
   polices/                Polices statiques locales (non versionnées)
 scripts/
   get-fonts.sh            Récupère des polices statiques (voir ci-dessus)
@@ -314,8 +314,8 @@ Le logo de la page de titre se choisit dans `these.tex` :
 % \newcommand{\ThesisLogo}{unige} % logo de l'Université de Genève
 ```
 
-- **`fti`** : `ressources/logo-fti.png` (capture haute résolution,
-  provisoire). Si ce fichier est absent, le modèle affiche une
+- **`fti`** : `ressources/logo-fti.png`, logo officiel de la Faculté,
+  **toujours en français** (y compris avec l'option `english`). Si ce fichier est absent, le modèle affiche une
   reconstruction LaTeX du logo (`couverture/logo-fti.tex`, basée sur
   `ressources/logo-unige-gris.pdf`) et le signale dans le journal de
   compilation. Avec ce logo, la ligne « Faculté de traduction et
