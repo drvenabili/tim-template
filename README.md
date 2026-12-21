@@ -223,10 +223,11 @@ ressources/
   logo-unige.pdf          Logo institutionnel (vectoriel)
   logo-unige.svg          Source SVG du logo
   logo-unige-gris.pdf     Logo UNIGE gris/noir (base du logo FTI de secours)
-  logo-fti.png            Logo de la FTI (capture provisoire)
+  logo-fti.png            Logo de la FTI (français, recolorisé à la charte)
   polices/                Polices statiques locales (non versionnées)
 scripts/
   get-fonts.sh            Récupère des polices statiques (voir ci-dessus)
+  recolor-logo.py         Recolorise le logo FTI aux couleurs de la charte
 ```
 
 ## Style bibliographique
@@ -314,8 +315,11 @@ Le logo de la page de titre se choisit dans `these.tex` :
 % \newcommand{\ThesisLogo}{unige} % logo de l'Université de Genève
 ```
 
-- **`fti`** : `ressources/logo-fti.png` (capture haute résolution,
-  provisoire). Si ce fichier est absent, le modèle affiche une
+- **`fti`** : `ressources/logo-fti.png`, **toujours en français** (même
+  avec l'option `english`). Fichier **provisoire** : image non officielle,
+  recolorisée aux couleurs de la charte (sceau `#A3A3A3`, texte `#231F20`,
+  FTI `#FF5C00`, fond transparent) avec `scripts/recolor-logo.py`. À
+  remplacer par le fichier vectoriel officiel dès qu'il est disponible. Si ce fichier est absent, le modèle affiche une
   reconstruction LaTeX du logo (`couverture/logo-fti.tex`, basée sur
   `ressources/logo-unige-gris.pdf`) et le signale dans le journal de
   compilation. Avec ce logo, la ligne « Faculté de traduction et
