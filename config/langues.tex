@@ -2,8 +2,9 @@
 %  config/langues.tex
 %  Gestion multilingue avec polyglossia (adapté à XeLaTeX).
 %
-%  Langue principale : FRANÇAIS (typographie française : espaces
-%  insécables avant : ; ! ?, guillemets « … », etc.).
+%  Langue principale : FRANÇAIS par défaut (typographie française :
+%  espaces insécables avant : ; ! ?, guillemets « … », etc.), ou ANGLAIS
+%  avec l'option de classe « english ».
 %
 %  Langues secondaires pré-configurées, avec leur écriture :
 %    - arabe    (arabe,   RTL — vrai rendu droite-à-gauche via bidi)
@@ -27,12 +28,20 @@
 \usepackage{polyglossia}
 
 % --- Langue principale -----------------------------------------------
-\setmainlanguage{french}
+%  Choisie par l'option de classe « french » (défaut) ou « english »
+%  (voir fti-tim.cls). L'autre langue est déclarée comme secondaire, pour
+%  le résumé / l'abstract.
+\IfEnglish{%
+  \setmainlanguage{english}%
+  \setotherlanguage{french}% pour le résumé en français
+}{%
+  \setmainlanguage{french}%
+  \setotherlanguage{english}% pour l'abstract en anglais
+}
 
 % --- Langues secondaires ---------------------------------------------
 %  polyglossia associe automatiquement \arabicfont, \russianfont,
 %  \chinesefont, \japanesefont, \greekfont (définis dans polices.tex).
-\setotherlanguage{english} % pour l'abstract en anglais
 \setotherlanguage{arabic}
 \setotherlanguage{russian}
 \setotherlanguage[variant=simplified]{chinese}

@@ -1,6 +1,7 @@
-# Modèle de thèse — FTI / Département TIM (Université de Genève)
+# Modèle de thèse / mémoire — FTI / Département TIM (Université de Genève)
 
-Modèle LaTeX de **thèse de doctorat** pour la Faculté de traduction et
+Modèle LaTeX de **thèse de doctorat** et de **mémoire de maîtrise** pour
+la Faculté de traduction et
 d'interprétation (FTI), Département de traitement informatique
 multilingue (TIM), Université de Genève.
 
@@ -24,12 +25,59 @@ multilingue (TIM), Université de Genève.
 
 
 - **Moteur : XeLaTeX** (Unicode natif, `fontspec`, `polyglossia`).
-- **Multilingue** : français (langue principale) + arabe, russe, chinois,
+- **Classe `fti-tim`** avec options : thèse ou mémoire, français ou
+  anglais, couleur ou sobre (voir [Options de la classe](#options-de-la-classe)).
+- **Multilingue** : français ou anglais (langue principale) + arabe, russe, chinois,
   japonais, grec pré-configurés, avec exemples.
 - **Polices 100 % libres** (Noto). Aucune police propriétaire.
 - **Bibliographie** : `biblatex` + `biber`, style **APA 7** (auteur-date).
 - **Identité visuelle** : couleurs de la charte graphique UNIGE, logo
   institutionnel, accent aux couleurs de la FTI.
+
+## Options de la classe
+
+Le document maître `these.tex` commence par :
+
+```latex
+\documentclass{fti-tim}                       % thèse, français, couleur
+\documentclass[memoire, english, sober]{fti-tim}
+```
+
+| Option | Alternative | Effet |
+|--------|-------------|-------|
+| `these` (défaut) | `memoire` | Mentions de la page de titre, de la page de dos et de la déclaration (« la présente thèse » / « le présent mémoire »), grade par défaut, bloc soutenance + n° de thèse (thèse uniquement). |
+| `french` (défaut) | `english` | Langue principale (polyglossia), textes fixes (page de titre, déclaration, « Bibliographie »), langue de la bibliographie (biblatex). |
+| `colour` (défaut) | `sober` | `sober` : couleur d'accent noire (titres, filets, en-têtes, pagination, code). Le logo n'est pas modifié. |
+
+Toute autre option (`oneside`, `12pt`, `BCOR=…`) est transmise à `scrbook`.
+Les alias `thesis`/`master`, `fr`/`en` et `color` sont aussi acceptés.
+
+Dans vos chapitres, vous pouvez utiliser `\IfThese{…}{…}`,
+`\IfEnglish{…}{…}`, `\IfSober{…}{…}` et `\FTIlang{texte fr}{texte en}`.
+
+Pour compiler une variante sans modifier `these.tex` :
+
+```bash
+latexmk -usepretex='\PassOptionsToClass{memoire,english}{fti-tim}' these
+```
+
+### Thèse : soutenance et numéro (imprimatur)
+
+Pour une **thèse**, la page de titre affiche sous le jury :
+
+> Défendue à Genève le 23 janvier 2026
+> Thèse n° 62
+
+(en anglais : « Defended in Geneva on January 23, 2026 » / « Thesis No. 62 »).
+Ces valeurs se renseignent **après la soutenance** dans `these.tex` ; elles
+valent `XX` tant qu'elles ne sont pas connues :
+
+```latex
+\newcommand{\ThesisDefenseDate}{23 janvier 2026}
+\newcommand{\ThesisNumber}{62}   % numéro communiqué par la Faculté
+```
+
+Pour un **mémoire**, ce bloc n'est pas affiché.
 
 ## Compilation
 
@@ -149,11 +197,12 @@ tag et la release, puis y attache `These-UNIGE-FTI.zip`. Le bouton
 ## Structure du projet
 
 ```
-these.tex                 Document maître (métadonnées + \input)
+these.tex                 Document maître (options, métadonnées, \input)
+fti-tim.cls               Classe : options, chargement de config/, textes localisés
 config/
-  preambule.tex           Classe scrbook, géométrie, paquets, hyperref
+  preambule.tex           Géométrie, paquets, hyperref
   polices.tex             fontspec : latin, CJK, arabe (+ repli statique)
-  langues.tex             polyglossia : français + langues secondaires
+  langues.tex             polyglossia : français/anglais + langues secondaires
   style-fti.tex           Couleurs charte UNIGE, en-têtes, titres
   biblio.tex              biblatex + biber (APA 7, repli auteur-date)
 couverture/
@@ -210,10 +259,11 @@ réellement attendu et adaptez `config/biblio.tex` en conséquence.
 ## Personnalisation
 
 - **Métadonnées** (titre, auteur, jury, date…) : en haut de `these.tex`.
-- **Couleur d'accent** : dans `config/style-fti.tex`, la macro `accent`
-  vaut par défaut la couleur de la FTI (`ftiOrange`, Pantone 152C).
-  Remplacez-la par `unigeRouge` (Pantone 214C) pour un rendu
-  institutionnel plus neutre.
+- **Type, langue, couleurs** : options de la classe (voir plus haut).
+- **Couleur d'accent** : avec l'option `colour`, la macro `accent` vaut la
+  couleur de la FTI (`ftiOrange`, Pantone 152C) ; remplacez-la par
+  `unigeRouge` (Pantone 214C) dans `config/style-fti.tex` pour un rendu
+  institutionnel plus neutre. L'option `sober` la passe en noir.
 - **Écritures** : les commandes `\ar{}`, `\ru{}`, `\zh{}`, `\ja{}`,
   `\gr{}` insèrent un fragment court ; pour un passage long, utilisez les
   environnements `\begin{Arabic}…\end{Arabic}`, `\begin{russian}…`, etc.

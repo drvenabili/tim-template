@@ -6,7 +6,7 @@
 %==== Simon Hengchen - simon.hengchen@unige.ch =====
 %=====================================================================
 %  these.tex — Document maître
-%  Modèle de thèse de doctorat
+%  Modèle de thèse de doctorat / mémoire de maîtrise
 %  Faculté de traduction et d'interprétation (FTI) — Département TIM
 %  Université de Genève
 %
@@ -22,28 +22,21 @@
 %      xelatex these
 %  (ou simplement `latexmk` grâce au fichier latexmkrc fourni)
 % =====================================================================
-\documentclass[
-  11pt,
-  a4paper,
-  twoside,          % impression recto-verso
-  openright,        % les chapitres commencent sur une page de droite
-  chapterprefix=false,
-]{scrbook}
 
 % ---------------------------------------------------------------------
-%  Configuration (ORDRE IMPORTANT) :
-%    1. preambule : classe, géométrie, paquets de base
-%    2. polices   : fontspec + familles CJK/arabe (avant polyglossia)
-%    3. langues   : polyglossia (après les polices)
-%    4. biblio    : biblatex/biber
-%    5. style-fti : couleurs de la charte, en-têtes, titres
-%  hyperref est chargé dans preambule.tex ; style-fti.tex l'ajuste.
+%  CLASSE ET OPTIONS (voir fti-tim.cls)
+%    these   | memoire   type de document          (défaut : these)
+%    french  | english   langue principale         (défaut : french)
+%    colour  | sober     couleurs FTI ou noir      (défaut : colour)
+%  Exemples :
+%    \documentclass{fti-tim}                          % thèse, FR, couleur
+%    \documentclass[memoire]{fti-tim}                 % mémoire, FR, couleur
+%    \documentclass[english, sober]{fti-tim}          % thèse, EN, sobre
+%  Toute autre option (oneside, 12pt, BCOR=…) est transmise à scrbook.
+%  La classe charge elle-même les fichiers config/ (préambule, polices,
+%  langues, bibliographie, style FTI).
 % ---------------------------------------------------------------------
-\input{config/preambule}
-\input{config/polices}
-\input{config/langues}
-\input{config/biblio}
-\input{config/style-fti}
+\documentclass[memoire,english,colour]{fti-tim}
 
 % ---------------------------------------------------------------------
 %  MÉTADONNÉES DE LA THÈSE
@@ -53,11 +46,24 @@
 \newcommand{\ThesisTitle}{Titre de la thèse}
 \newcommand{\ThesisSubtitle}{Sous-titre éventuel}
 \newcommand{\ThesisAuthor}{Prénom \textsc{Nom}}
-\newcommand{\ThesisDegree}{docteur·e en traitement informatique multilingue}
+% Grade : facultatif. Par défaut, la classe propose
+%   thèse   : « docteur·e en traitement informatique multilingue »
+%   mémoire : « Maîtrise universitaire en traduction et technologies (MATECH) »
+% (et leur équivalent anglais avec l'option english). Pour le changer :
+%\newcommand{\ThesisDegree}{docteur·e en traitement informatique multilingue}
 \newcommand{\ThesisSupervisor}{Prof. Prénom \textsc{Nom}}
 \newcommand{\ThesisJury}{Prof. A. \textsc{Un}, Université de Genève (Président·e de jury)\\Prof. B. \textsc{Deux}, University of Stuttgart (Juré·e externe)}
 \newcommand{\ThesisPlace}{Genève}
 \newcommand{\ThesisDate}{2026}
+
+% --- THÈSE UNIQUEMENT — À REMPLIR APRÈS LA SOUTENANCE ----------------
+%  Affichés sur la page de titre (ignorés pour un mémoire) :
+%    « Défendue à Genève le <date> » puis « Thèse n° <numéro> ».
+%  Le numéro (imprimatur) est communiqué par la Faculté après la
+%  soutenance. Laissez « XX » tant qu'il n'est pas connu.
+%  Exemple de date : FR « 23 janvier 2026 » ; EN « January 23, 2026 ».
+\newcommand{\ThesisDefenseDate}{XX}
+\newcommand{\ThesisNumber}{XX}
 
 % Logo de la page de titre :
 %   unige : logo de l'Université de Genève (rouge institutionnel)
@@ -98,6 +104,6 @@
 
 % ---- Bibliographie --------------------------------------------------
 \backmatter
-\printbibliography[heading=bibintoc, title={Bibliographie}]
+\printbibliography[heading=bibintoc, title={\FTIbibtitle}]
 
 \end{document}

@@ -40,25 +40,33 @@
 % Sécurité : si biblatex-apa est absent, on force le repli quoi qu'il arrive.
 \IfFileExists{apa.bbx}{}{\thesisapafalse}
 
+% Langue de la bibliographie : suit l'option de classe french/english.
+\IfEnglish{%
+  \def\FTIbibLang{english}\def\FTIbibLocale{en_GB}%
+}{%
+  \def\FTIbibLang{french}\def\FTIbibLocale{fr_FR}%
+}
+
 \ifthesisapa
   % ---- Style APA 7 (préféré) ----------------------------------------
   \usepackage[
     backend=biber,
     style=apa,            % APA 7e édition (biblatex-apa)
-    sortlocale=fr_FR,
-    language=french,
+    sortlocale=\FTIbibLocale,
+    language=\FTIbibLang,
     apamaxprtauth=99,     % liste tous les auteurs dans la référence
   ]{biblatex}
   % Localisation française des mentions APA (« et al. », « & », etc.).
-  \DeclareLanguageMapping{french}{french-apa}
+  % (En anglais, biblatex-apa fournit sa localisation par défaut.)
+  \IfEnglish{}{\DeclareLanguageMapping{french}{french-apa}}
 \else
   % ---- Repli : style auteur-date natif ------------------------------
   \usepackage[
     backend=biber,
     style=authoryear,
     sorting=nyt,
-    sortlocale=fr_FR,
-    language=french,
+    sortlocale=\FTIbibLocale,
+    language=\FTIbibLang,
     autolang=none,
     maxbibnames=99,
     maxcitenames=2,
