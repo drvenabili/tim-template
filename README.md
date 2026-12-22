@@ -28,7 +28,7 @@ multilingue (TIM), Université de Genève.
 - **Classe `fti-tim`** avec options : thèse ou mémoire, français ou
   anglais, couleur ou sobre (voir [Options de la classe](#options-de-la-classe)).
 - **Multilingue** : français ou anglais (langue principale) + arabe, russe, chinois,
-  japonais, grec pré-configurés, avec exemples.
+  japonais, grec et tigrinya pré-configurés, avec exemples.
 - **Polices 100 % libres** (Noto). Aucune police propriétaire.
 - **Bibliographie** : `biblatex` + `biber`, style **APA 7** (auteur-date).
 - **Identité visuelle** : couleurs de la charte graphique UNIGE, logo
@@ -175,6 +175,7 @@ couverture/
   logo-fti.tex            Reconstruction LaTeX du logo FTI (secours)
   declaration.tex         Déclaration d'originalité du travail
 corps/
+  00-prise-en-main.tex    Mode d'emploi du modèle (à supprimer dans votre document)
   00-remerciements.tex
   00-resume.tex           Résumé (fr) + abstract (en)
   01-introduction.tex
@@ -188,6 +189,7 @@ ressources/
   logo-unige.pdf          Logo institutionnel (vectoriel)
   logo-unige.svg          Source SVG du logo
   logo-unige-gris.pdf     Logo UNIGE gris/noir (base du logo FTI de secours)
+  logo-unige-gris.svg     Source SVG du logo gris/noir
   logo-fti.png            Logo de la FTI (français, recolorisé à la charte)
   polices/                Polices statiques locales (non versionnées)
 scripts/
@@ -230,9 +232,11 @@ réellement attendu et adaptez `config/biblio.tex` en conséquence.
   `unigeRouge` (Pantone 214C) dans `config/style-fti.tex` pour un rendu
   institutionnel plus neutre. L'option `sober` la passe en noir.
 - **Écritures** : les commandes `\ar{}`, `\ru{}`, `\zh{}`, `\ja{}`,
-  `\gr{}` insèrent un fragment court ; pour un passage long, utilisez les
+  `\gr{}`, `\ti{}` insèrent un fragment court ; pour un passage long, utilisez les
   environnements `\begin{Arabic}…\end{Arabic}`, `\begin{russian}…`, etc.
-  (voir `corps/02-exemples-multilingues.tex`).
+  (voir `corps/02-exemples-multilingues.tex`). Le tigrinya n'a pas
+  d'environnement : polyglossia ne le gère pas, `\ti{}` se contente
+  d'appliquer la police Noto Serif Ethiopic (sans césure spécifique).
 
   > **Arabe (droite à gauche).** L'arabe est géré par `polyglossia`
   > (paquet `bidi`), ce qui assure un **véritable rendu RTL** : un gros
