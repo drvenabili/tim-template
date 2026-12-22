@@ -122,20 +122,15 @@ Mono**. Les écritures non latines utilisent :
 
 ### Cas particulier : systèmes à « polices variables »
 
-Certaines distributions Linux récentes (p. ex. **Fedora**) ne fournissent
-les polices Noto que sous forme de **polices variables** (fichiers du
-type `NotoSerif[wght].ttf`, `NotoSerifCJK-VF.ttc`). Or le générateur de
-PDF de XeLaTeX (`xdvipdfmx`) **ne sait pas embarquer** une police
-variable et échoue avec :
+
+**Ce problème n'existe pas sur Overleaf** ni sur la plupart des
+installations TeX Live, où les versions statiques sont présentes. En compilant localement, si vous rencontrez:
 
 ```
 xdvipdfmx:fatal: Invalid font
 ```
 
-**Ce problème n'existe pas sur Overleaf** ni sur la plupart des
-installations TeX Live, où les versions statiques sont présentes.
-
-Si vous rencontrez cette erreur en local, exécutez une fois :
+Lancez :
 
 ```bash
 bash scripts/get-fonts.sh
@@ -144,36 +139,6 @@ bash scripts/get-fonts.sh
 Ce script dépose des versions **statiques** des polices dans
 `ressources/polices/` :
 
-- copie les faces statiques de Noto Serif/Sans/Mono trouvées sur le
-  système ;
-- télécharge les OTF statiques de Noto Serif CJK (SC + JP) depuis le
-  dépôt officiel *notofonts/noto-cjk* ;
-- génère une instance statique de Noto Naskh Arabic (nécessite
-  `fonttools` : `pip install fonttools`).
-
-Le modèle détecte automatiquement ces fichiers (via `\IfFileExists`) et
-les charge en priorité. Ces polices sont **ignorées par git**
-(`.gitignore`) car volumineuses (~100 Mo pour le CJK) ; ne les
-committez pas.
-
-### Prérequis (installation locale, Fedora)
-
-```bash
-sudo dnf install texlive-scheme-medium texlive-polyglossia \
-     texlive-biblatex biber texlive-koma-script texlive-microtype \
-     google-noto-serif-fonts google-noto-sans-fonts \
-     google-noto-naskh-arabic-fonts google-noto-serif-cjk-fonts \
-     google-noto-serif-ethiopic-fonts google-noto-sans-ethiopic-fonts
-```
-
-> Note : installez bien les paquets de polices **sans** le suffixe `-vf-`
-> (versions statiques). Les versions variables (`…-vf-fonts`) ne peuvent
-> pas être embarquées par XeLaTeX (`xdvipdfmx: Invalid font`). C'est
-> notamment le cas pour l'éthiopien (tigrinya) :
-> `google-noto-serif-ethiopic-fonts`, pas `…-ethiopic-vf-fonts`.
-
-(`texlive-microtype` est facultatif : le modèle ne le charge que s'il est
-présent.)
 
 ## Publier une nouvelle version (release GitHub)
 
@@ -227,7 +192,6 @@ ressources/
   polices/                Polices statiques locales (non versionnées)
 scripts/
   get-fonts.sh            Récupère des polices statiques (voir ci-dessus)
-  recolor-logo.py         Recolorise le logo FTI aux couleurs de la charte
 ```
 
 ## Style bibliographique
@@ -316,10 +280,7 @@ Le logo de la page de titre se choisit dans `these.tex` :
 ```
 
 - **`fti`** : `ressources/logo-fti.png`, **toujours en français** (même
-  avec l'option `english`). Fichier **provisoire** : image non officielle,
-  recolorisée aux couleurs de la charte (sceau `#A3A3A3`, texte `#231F20`,
-  FTI `#FF5C00`, fond transparent) avec `scripts/recolor-logo.py`. À
-  remplacer par le fichier vectoriel officiel dès qu'il est disponible. Si ce fichier est absent, le modèle affiche une
+  avec l'option `english`). Si ce fichier est absent, le modèle affiche une
   reconstruction LaTeX du logo (`couverture/logo-fti.tex`, basée sur
   `ressources/logo-unige-gris.pdf`) et le signale dans le journal de
   compilation. Avec ce logo, la ligne « Faculté de traduction et
