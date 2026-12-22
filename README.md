@@ -5,7 +5,7 @@ la Faculté de traduction et
 d'interprétation (FTI), Département de traitement informatique
 multilingue (TIM), Université de Genève.
 
-[![Open in Overleaf](https://img.shields.io/badge/Open%20in-Overleaf-47A141?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?engine=xelatex&snip_uri=https://github.com/drvenabili/tim-template/releases/latest/download/These-UNIGE-FTI.zip)
+[![Open in Overleaf](https://img.shields.io/badge/Open%20in-Overleaf-47A141?logo=overleaf&logoColor=white)](https://www.overleaf.com/docs?engine=xelatex&snip_uri=https://github.com/unige-fti/tim-template/releases/latest/download/These-UNIGE-FTI.zip)
 
 > Le bouton **Open in Overleaf** importe le modèle dans un nouveau projet
 > nommé **« These-UNIGE-FTI »** et règle d'emblée le compilateur sur
