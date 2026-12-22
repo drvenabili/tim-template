@@ -294,3 +294,27 @@ Le logo de la page de titre se choisit dans `these.tex` :
 
 Pour une conformité stricte à la charte, remplacez ces fichiers par les
 versions officielles fournies par le Service de communication de l'UNIGE.
+
+## Contribuer
+
+Les contributions sont les bienvenues : correction d'une coquille,
+amélioration de la mise en page, nouvelle langue, mise à jour aux
+consignes de la Faculté, etc.
+
+1. **Parlez-en d'abord à Simon**
+   (<simon.hengchen@unige.ch>), surtout pour un changement important
+   (options de la classe, page de titre, style bibliographique). On
+   vérifie ainsi que la modification correspond aux usages de la FTI et
+   du Département TIM avant que vous y passiez du temps.
+2. **Proposez vos modifications par une *pull request*** sur
+   [GitHub](https://github.com/unige-fti/tim-template) : créez une
+   branche, faites vos changements, puis ouvrez la PR en décrivant ce qui
+   change et pourquoi.
+3. **Vérifiez que le modèle compile** avant d'ouvrir la PR, au moins dans
+   la configuration par défaut et, si possible, avec
+   `latexmk -usepretex='\PassOptionsToClass{memoire,english}{fti-tim}' these`.
+   Si votre modification touche le README ou le chapitre « Prise en
+   main », mettez-les à jour.
+
+Pour signaler un problème sans proposer de correctif, ouvrez une
+*issue* sur GitHub ou écrivez directement à Simon.
